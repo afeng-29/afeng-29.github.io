@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV | Aslan Feng</title>
+<meta name="claude:search" content="CV page of a personal academic website with education, research positions, publications, honors and skills, plus a link to download the PDF resume. Black-and-white layout on a white background and a two-column resume layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">Aslan Feng</a>
+  <nav><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="cv.html" aria-current="page">CV</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="pagehead band"><div class="wrap">
+  <h1>Curriculum vitae</h1>
+  <p>The short version is below. The full PDF has every bullet.</p>
+  <div class="btns"><a class="btn" href="assets/Aslan_Feng_CV.pdf">Download PDF</a></div>
+</div></section>
+
+<style>
+.cv{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px clamp(16px,4vw,48px);border-top:1px solid var(--line);padding-block:30px}
+.cv>h2{font-size:24px;margin:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin-bottom:18px}
+.row b{font-weight:600}
+.row .d{color:var(--soft);font-size:14.5px;white-space:nowrap}
+.row p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:680px){.cv{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.row .d{white-space:normal}}
+</style>
+<section class="band"><div class="wrap">
+
+<div class="cv"><h2>Education</h2><div>
+  <div class="row"><b>University of Chicago</b><span class="d">Sep 2024 – Jun 2027 (expected)</span><p>Double major in Computational and Applied Mathematics and Economics · GPA 3.919/4.0 · Dean's List 2024–26</p><p>Selected courses: Analysis in R<sup>n</sup> I–III, Abstract Linear Algebra, Systems Programming I–II, Discrete Mathematics, Theory of Algorithms, Statistical Theory &amp; Methods I, Markov Chains, Martingales and Brownian Motion, Basic Numerical Analysis</p></div>
+  <div class="row"><b>Stanford University Summer Session</b><span class="d">Jun – Aug 2023</span><p>Linear Algebra, Multivariable Calculus, and Modern Applications (A+) · Vector Calculus in Engineering (A+)</p></div>
+</div></div>
+
+<div class="cv"><h2>Research</h2><div id="exp"></div></div>
+
+<div class="cv"><h2>Teaching</h2><div>
+  <div class="row"><b>Reader, Department of Mathematics</b><span class="d">Sep 2025 – present</span><p>University of Chicago · grading and weekly grade records for a mathematics course</p></div>
+</div></div>
+
+<div class="cv"><h2>Publications</h2><div>
+  <div class="row"><b>The Hitchhiker's Guide to Autonomous Research: A Survey of Scientific Agents</b><span class="d">2025</span><p>X. Wang, J. Xu, A. H. Feng, et al. · TechRxiv preprint</p></div>
+  <div class="row"><b>Patch-aware Long-term Weather Forecasting</b><span class="d">2023</span><p>A. Feng · ICBDSS 2023, Atlantis Press, pp. 475–484</p></div>
+</div></div>
+
+<div class="cv"><h2>Skills</h2><div>
+  <ul class="tags" style="margin-top:0"><li>Python</li><li>Pandas</li><li>NumPy</li><li>SciPy</li><li>Scikit-learn</li><li>TensorFlow</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>C++</li><li>Java</li><li>SAS</li><li>MATLAB</li><li>Mathematica</li><li>LaTeX</li><li>HTML</li><li>Tableau</li><li>Git / GitHub</li></ul>
+</div></div>
+
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Aslan Feng</span><span><a href="mailto:afeng@uchicago.edu">afeng@uchicago.edu</a> · <a href="https://github.com/afeng-29">GitHub</a> · <a href="https://www.linkedin.com/in/aslan-feng-903a39398/">LinkedIn</a></span></div></footer>
+
+<script>
+{
+const E=[["Student Researcher, Columbia Business School","Apr 2026 – present","With Prof. Hongseok Namkoong: GameBoyWorlds benchmark and agents; multilingual code segmentation via LoRA"],["Student Researcher, Columbia Business School","Apr 2026 – present","With Prof. Tianyi Peng: LLM-judge supervision in place of human relevance labels for retrieval"],["Research Assistant, Chicago Booth","Nov 2025 – present","With Prof. Dacheng Xiu: LLM pipeline over analyst data and 10-K/10-Q filings to predict stock price trends"],["Student Researcher, University of Chinese Academy of Sciences","Jun – Aug 2025","With Prof. Jungang Xu: entropy-aware token selection for LLM pruning"],["Student Researcher, Institute of Automation, CAS","Jun – Aug 2025","With Prof. Cheng-Lin Liu: survey of LLM-based scientific agents"],["Peking University","Aug – Sep 2025","With Prof. Wei Zeng: heuristic cargo packing with center-of-gravity optimization"],["Student Researcher, UC Santa Barbara","May – Aug 2023","Long-sequence forecasting with PatchTST; news popularity prediction"]];
+document.getElementById('exp').innerHTML=E.map(([t,d,p])=>`<div class="row"><b>${t}</b><span class="d">${d}</span><p>${p} · <a href="research.html">details</a></p></div>`).join('');
+}
+</script>
+</body>
+</html>

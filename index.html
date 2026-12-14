@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aslan Feng</title>
+<meta name="claude:search" content="Personal academic website for a University of Chicago mathematics student doing machine learning research. Home page with a short bio, photo, current research projects and links to research, publications, CV and contact pages. Clean black-and-white layout on a white background, in the style of a grad-student homepage.">
+<meta name="description" content="Aslan Feng: Computational and Applied Mathematics and Economics at the University of Chicago. Machine learning research on LLM agents, retrieval and embodied decision making.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">Aslan Feng</a>
+  <nav><a href="index.html" aria-current="page">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{margin-bottom:.25em}
+.hero .role{font-size:19px;color:var(--soft);margin:0 0 18px}
+.hero p{max-width:58ch}
+.photo{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#f2f2f2;border:1px solid var(--line)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;aspect-ratio:1}}
+</style>
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Aslan Feng</h1>
+    <p class="role">Computational &amp; Applied Mathematics and Economics, University of Chicago</p>
+    <p>I study how language models can act, search and learn: agents that plan over long horizons in video games, retrievers trained from cheap LLM judgments, and LLM pipelines for financial text. I work with Prof. Hongseok Namkoong and Prof. Tianyi Peng at Columbia Business School and with Prof. Dacheng Xiu at Chicago Booth.</p>
+    <div class="btns"><a class="btn" href="research.html">See my research</a><a class="btn ghost" href="cv.html">CV</a></div>
+  </div>
+  <div class="photo" id="photo">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f5f5"/><stop offset="1" stop-color="#e4e4e4"/></linearGradient></defs>
+      <rect width="400" height="500" fill="url(#g)"/>
+      <circle cx="200" cy="190" r="78" fill="#cfcfcf"/>
+      <path d="M70 500c10-110 70-170 130-170s120 60 130 170z" fill="#cfcfcf"/>
+      <text x="200" y="208" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="600" fill="#ffffff">AF</text>
+    </svg>
+    <img src="assets/photo.jpg" alt="Portrait of Aslan Feng" onerror="this.remove()">
+  </div>
+</div></section>
+
+<style>
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.now a{display:block;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none}
+.now a:hover{border-color:var(--ink)}
+.now h3{margin-bottom:.3em}
+.now p{margin:0;color:var(--soft);font-size:15.5px}
+.now .who{display:block;margin-top:10px;font-size:14px;color:var(--ink);font-weight:600}
+@media(max-width:700px){.now{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>What I'm working on</h2>
+  <div class="now">
+    <a href="research.html#gameboyworlds"><h3>GameBoyWorlds</h3><p>A testbed for vision-language models as long-horizon, screen-only agents in Game Boy games, with a self-written notebook memory.</p><span class="who">Columbia Business School</span></a>
+    <a href="research.html#cheap-judges"><h3>Cheap judges, better retrievers</h3><p>300 noisy LLM-judge scores per query beat 10 exact human labels, because label distribution matters more than label quality.</p><span class="who">Columbia Business School</span></a>
+    <a href="research.html#code-segmentation"><h3>Multilingual code segmentation</h3><p>LoRA boundary detection across 7 programming and 2 natural languages, and when zero-shot transfer works.</p><span class="who">Columbia Business School</span></a>
+    <a href="research.html#stock-market"><h3>LLMs for financial text</h3><p>Extracting signals from 10-K and 10-Q filings and analyst data to predict stock price trends.</p><span class="who">Chicago Booth</span></a>
+  </div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:28px}
+.facts b{display:block;font-family:Newsreader,Georgia,serif;font-size:30px;color:var(--ink);line-height:1.1}
+.facts span{color:var(--soft);font-size:15px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="facts">
+    <div><b>Class of 2027</b><span>Computational &amp; Applied Math + Economics, UChicago</span></div>
+    <div><b>Dean's List</b><span>2024–2026</span></div>
+    <div><b>2 publications</b><span>ICBDSS 2023 paper and a TechRxiv survey preprint</span></div>
+  </div>
+  <h3 style="margin-top:36px">Interests</h3>
+  <ul class="tags"><li>LLM agents</li><li>Information retrieval</li><li>Embodied decision making</li><li>Reinforcement learning</li><li>Efficient LLMs</li><li>Machine learning in finance</li></ul>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Aslan Feng</span><span><a href="mailto:afeng@uchicago.edu">afeng@uchicago.edu</a> · <a href="https://github.com/afeng-29">GitHub</a> · <a href="https://www.linkedin.com/in/aslan-feng-903a39398/">LinkedIn</a></span></div></footer>
+</body>
+</html>

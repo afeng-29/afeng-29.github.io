@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Aslan Feng</title>
+<meta name="claude:search" content="Contact page of a personal academic website with email, GitHub and LinkedIn links and a copy-email button. Black-and-white layout on a white background and large link cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">Aslan Feng</a>
+  <nav><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="cv.html">CV</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</div></header>
+
+<section class="pagehead band"><div class="wrap">
+  <h1>Get in touch</h1>
+  <p>I'm happy to talk about research, collaborations, and internships in ML research and quantitative roles. Email is the best way to reach me.</p>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.card h3{margin-bottom:.2em}
+.card p{margin:0 0 14px;color:var(--soft);overflow-wrap:anywhere}
+.card a,.card button{display:inline-flex;align-items:center;min-height:44px;font:600 15px Inter,system-ui,sans-serif}
+.card button{padding:0 16px;border-radius:10px;border:1.5px solid var(--mar2);background:transparent;color:var(--mar2);cursor:pointer}
+.card button:focus-visible{outline:2px solid var(--mar2);outline-offset:2px}
+.where{margin-top:36px;color:var(--soft)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="cards">
+    <div class="card"><h3>Email</h3><p>afeng@uchicago.edu</p><a href="mailto:afeng@uchicago.edu">Send an email</a> &nbsp; <button id="copy" type="button">Copy address</button></div>
+    <div class="card"><h3>GitHub</h3><p>github.com/afeng-29</p><a href="https://github.com/afeng-29">View profile</a></div>
+    <div class="card"><h3>LinkedIn</h3><p>linkedin.com/in/aslan-feng-903a39398</p><a href="https://www.linkedin.com/in/aslan-feng-903a39398/">View profile</a></div>
+  </div>
+  <p class="where">University of Chicago · Chicago, Illinois</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Aslan Feng</span><span><a href="mailto:afeng@uchicago.edu">afeng@uchicago.edu</a> · <a href="https://github.com/afeng-29">GitHub</a> · <a href="https://www.linkedin.com/in/aslan-feng-903a39398/">LinkedIn</a></span></div></footer>
+
+<script>
+{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('afeng@uchicago.edu');b.textContent='Copied'}catch(e){b.textContent='afeng@uchicago.edu'}setTimeout(()=>b.textContent='Copy address',2000)});
+}
+</script>
+</body>
+</html>

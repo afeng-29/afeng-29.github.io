@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | Aslan Feng</title>
+<meta name="claude:search" content="Research page of a personal academic website, listing machine learning projects on LLM agents, retrieval, code segmentation, LLM pruning and financial text, each with supervisor, dates and key findings. Black-and-white layout on a white background and a timeline of projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">Aslan Feng</a>
+  <nav><a href="index.html">Home</a><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="pagehead band"><div class="wrap">
+  <h1>Research</h1>
+  <p>Agents that plan and remember, retrievers that learn from cheap supervision, and language models made smaller and put to work on financial text.</p>
+</div></section>
+
+<style>
+.tl{display:grid;gap:6px;margin:0 0 8px}
+.tl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.tl span{color:var(--soft)}
+.tl i{display:block;height:12px;border-radius:6px;background:var(--panel);position:relative}
+.tl i b{position:absolute;top:0;height:100%;border-radius:6px;background:var(--mar2)}
+.tl i b.past{background:var(--gold)}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.axis p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line);padding-top:4px}
+@media(max-width:560px){.tl div,.axis{grid-template-columns:100px minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <h2>Timeline</h2>
+  <div class="tl" id="tl"></div>
+  <div class="axis"><span></span><p><span>2023</span><span>2024</span><span>2025</span><span>2026</span></p></div>
+</div></section>
+
+<style>
+.proj{border-top:1px solid var(--line);padding-block:36px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(16px,4vw,48px)}
+.proj .meta{font-size:14.5px;color:var(--soft)}
+.proj .meta b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.proj .meta .when{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13.5px}
+.proj .now{color:var(--mar2);border-color:var(--mar2)}
+.proj ul{padding-left:1.1em;margin:.4em 0 0}
+.proj li{margin:.35em 0}
+.proj .key{font-size:17.5px;margin:0 0 .4em}
+.proj .key strong{color:var(--mar2)}
+@media(max-width:720px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+
+<article class="proj" id="gameboyworlds">
+  <div class="meta"><b>Columbia Business School</b>Supervisor: Prof. Hongseok Namkoong<br><span class="when now">Apr 2026 – present</span></div>
+  <div>
+    <h3>GameBoyWorlds: a testbed for self-improvement in embodied video games</h3>
+    <p class="key">Benchmarks and agent architectures for vision-language models as embodied, long-horizon decision makers in Game Boy games.</p>
+    <ul>
+      <li>Wrote the full benchmark suite for three Bomberman titles: <strong>150 evaluation tasks</strong> with emulator environments, screen-region state trackers, OCR-based parsing and ground-truth success detection across combat, navigation, object interaction and menus.</li>
+      <li>Designed a hierarchical Strategist layer that breaks an open-ended goal into one subtask at a time, reads execution reports and keeps a self-written notebook: a text world map, a progress ledger and lessons from each attempt.</li>
+      <li>The agent works from the screen only, with no memory-address parsing, so it runs unchanged on ROM hacks whose memory layouts differ from the base game.</li>
+      <li>On Pokémon Red and Prism with a 32B vision-language model, it completed milestones and transferred across titles without code changes; ablations showed a consistent benefit from the memory layer.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="proj" id="cheap-judges">
+  <div class="meta"><b>Columbia Business School</b>Supervisor: Prof. Tianyi Peng<br><span class="when now">Apr 2026 – present</span></div>
+  <div>
+    <h3>Cheap judges, better retrievers: agent preference in place of human relevance labels</h3>
+    <p class="key"><strong>300 noisy judge scores per query beat 10 exact human labels</strong> at every measured setting.</p>
+    <ul>
+      <li>Built a frozen-embedding plus residual-adapter pipeline supervised by an agentic retrieve-and-judge loop, evaluated on three benchmarks and 1.3M documents.</li>
+      <li>Controlled substitutions isolate the mechanism: the limit is label distribution, not label quality. Retrieval-selected labels are 98% negative and teach the model to suppress its own search region.</li>
+      <li>Bounded the claim with an RL-trained reranker, where the advantage disappears.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="proj" id="code-segmentation">
+  <div class="meta"><b>Columbia Business School</b>Supervisor: Prof. Hongseok Namkoong<br><span class="when now">Apr 2026 – present</span></div>
+  <div>
+    <h3>Multilingual code segmentation via LoRA fine-tuning</h3>
+    <p class="key">Threshold calibration lifts the weakest transfer directions from <strong>9.6% / 24% to 56.8% / 88.6%</strong> of ceiling, with no retraining.</p>
+    <ul>
+      <li>Built one boundary-detection training pipeline across 7 programming languages and 2 natural languages, using tree-sitter ASTs and Universal Dependencies; fine-tuned a pretrained sentence-segmentation model with LoRA and no language-ID feature.</li>
+      <li>A normalized leave-one-out study over all 9 domains shows zero-shot transfer depends on whether a syntactically similar "sibling" language is in training.</li>
+      <li>Data-scaling and boundary-definition ablations rule out data volume as the cause of JavaScript's weak transfer and trace it to representation interference in the shared classifier head.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="proj" id="stock-market">
+  <div class="meta"><b>Chicago Booth</b>Supervisor: Prof. Dacheng Xiu<br><span class="when now">Nov 2025 – present</span></div>
+  <div>
+    <h3>Stock market analysis with large language models</h3>
+    <p class="key">An end-to-end pipeline that uses LLMs to read analyst data and corporate filings and predict stock price trends.</p>
+    <ul>
+      <li>Extracts information from 10-K and 10-Q filings and combines it with structured financial data.</li>
+      <li>Work on feature engineering, pipeline design and model evaluation.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="proj" id="pruning">
+  <div class="meta"><b>University of Chinese Academy of Sciences</b>Supervisor: Prof. Jungang Xu<br><span class="when">Jun – Aug 2025</span></div>
+  <div>
+    <h3>Efficient LLM pruning with entropy-aware token selection</h3>
+    <ul>
+      <li>Developed a token selection method that scores redundancy from two competing factors, a token's information entropy and its mutual relevance within the sequence, modeling tokens as a many-body system.</li>
+      <li>Used an iterative mean-field process to find an optimal token subset, with an improved loss function for robust gradient pruning.</li>
+      <li>Outperformed baselines across multiple benchmarks and LLM architectures.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="proj" id="survey">
+  <div class="meta"><b>Institute of Automation, Chinese Academy of Sciences</b>Supervisor: Prof. Cheng-Lin Liu<br><span class="when">Jun – Aug 2025</span></div>
+  <div>
+    <h3>The Hitchhiker's Guide to Autonomous Research: a survey of scientific agents</h3>
+    <ul>
+      <li>Surveyed LLM-based scientific agents and proposed a taxonomy and a two-tier framework covering how they are built, how their capabilities are improved and how they are evaluated.</li>
+      <li>Helped curate a live repository of new methods, benchmarks and best practices for AI for science.</li>
+      <li>Preprint on TechRxiv: <a href="publications.html">see Publications</a>.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="proj" id="cargo">
+  <div class="meta"><b>Peking University</b>Supervisor: Prof. Wei Zeng<br><span class="when">Aug – Sep 2025</span></div>
+  <div>
+    <h3>Optimized cargo packing with heuristic algorithms</h3>
+    <ul><li>Developed a heuristic packing algorithm with free-space management and center-of-gravity optimization to improve space use and load balance.</li></ul>
+  </div>
+</article>
+
+<article class="proj" id="forecasting">
+  <div class="meta"><b>UC Santa Barbara, Computer Science</b><span class="when">May – Aug 2023</span></div>
+  <div>
+    <h3>Long-sequence forecasting and news popularity</h3>
+    <ul>
+      <li>Studied weather prediction with the PatchTST Transformer and how patch size, rather than prediction length, drives accuracy.</li>
+      <li>Linked words in news titles to view counts and showed the Transformer could predict article popularity from weather data.</li>
+      <li>Published as <a href="publications.html">Patch-aware Long-term Weather Forecasting</a> (ICBDSS 2023).</li>
+    </ul>
+  </div>
+</article>
+
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Aslan Feng</span><span><a href="mailto:afeng@uchicago.edu">afeng@uchicago.edu</a> · <a href="https://github.com/afeng-29">GitHub</a> · <a href="https://www.linkedin.com/in/aslan-feng-903a39398/">LinkedIn</a></span></div></footer>
+
+<script>
+{
+const P=[["GameBoyWorlds","2026-04",null],["Cheap judges","2026-04",null],["Code segmentation","2026-04",null],["LLMs for finance","2025-11",null],["LLM pruning","2025-06","2025-08"],["Agents survey","2025-06","2025-08"],["Cargo packing","2025-08","2025-09"],["Forecasting","2023-05","2023-08"]];
+const m=s=>{const[y,mo]=s.split('-').map(Number);return y*12+mo-1};
+const a=m("2023-01"),z=m("2026-12")+1,w=z-a;
+document.getElementById('tl').innerHTML=P.map(([n,s,e])=>{const st=m(s),en=e?m(e)+1:z;return `<div><span>${n}</span><i><b class="${e?'past':''}" style="left:${(st-a)/w*100}%;width:${Math.max((en-st)/w*100,1.5)}%"></b></i></div>`}).join('');
+}
+</script>
+</body>
+</html>
